@@ -1,5 +1,11 @@
 # Discovery of India: a 216-episode documentary architecture
 
+**Live Website:** [https://abhinav-knowledge-base.github.io/Discovery-of-India/](https://abhinav-knowledge-base.github.io/Discovery-of-India/)  
+**Featured Episode (Season 5, Ep. 55 — The Edicts Speak):** [https://abhinav-knowledge-base.github.io/Discovery-of-India/episodes/5/55-the-edicts-speak/](https://abhinav-knowledge-base.github.io/Discovery-of-India/episodes/5/55-the-edicts-speak/)  
+**Curated Paths:** [https://abhinav-knowledge-base.github.io/Discovery-of-India/paths/](https://abhinav-knowledge-base.github.io/Discovery-of-India/paths/)  
+**Interactive Timeline:** [https://abhinav-knowledge-base.github.io/Discovery-of-India/timeline/](https://abhinav-knowledge-base.github.io/Discovery-of-India/timeline/)  
+**Geographic & Map Guide:** [https://abhinav-knowledge-base.github.io/Discovery-of-India/map/](https://abhinav-knowledge-base.github.io/Discovery-of-India/map/)
+
 ## Series thesis
 
 The historical subcontinent was never one story moving toward one predetermined nation. It was a changing field of settlements, ecologies, languages, migrations, beliefs, states, markets, households and arguments. “India,” “Bharat,” “Hindustan” and “the subcontinent” therefore appear here as historical terms whose scale and meaning must be shown, not silently assumed. Before 1947 the camera follows the whole historical subcontinent; after 1947 it is India-centred while retaining the necessary histories of Pakistan and Bangladesh.
