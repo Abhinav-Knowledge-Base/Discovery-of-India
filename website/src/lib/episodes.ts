@@ -191,26 +191,37 @@ let cachedEpisodes: EpisodeMetadata[] | null = null;
 export function getAllEpisodes(): EpisodeMetadata[] {
   if (cachedEpisodes) return cachedEpisodes;
 
-  const baseDir = path.resolve('..');
-  if (!fs.existsSync(baseDir)) return [];
+  const seasonsBase = path.resolve('..', 'seasons');
+  if (!fs.existsSync(seasonsBase)) return [];
 
-  const files = fs.readdirSync(baseDir)
-    .filter((f) => /^(\d{1,3})\s+.+\.md$/.test(f))
-    .sort((a, b) => {
-      const matchA = a.match(/^(\d{1,3})/);
-      const matchB = b.match(/^(\d{1,3})/);
-      const numA = matchA ? parseInt(matchA[1], 10) : 0;
-      const numB = matchB ? parseInt(matchB[1], 10) : 0;
-      return numA - numB;
-    });
+  const seasonSlugs = Object.keys(SEASONS_CONFIG).sort();
+  const fileEntries: { seasonSlug: string; filename: string; filepath: string }[] = [];
+
+  for (const seasonSlug of seasonSlugs) {
+    const epDir = path.join(seasonsBase, seasonSlug, 'episodes');
+    if (!fs.existsSync(epDir)) continue;
+    for (const filename of fs.readdirSync(epDir)) {
+      if (!/^(\d{1,3})\s+.+\.md$/.test(filename)) continue;
+      fileEntries.push({
+        seasonSlug,
+        filename,
+        filepath: path.join(epDir, filename),
+      });
+    }
+  }
+
+  fileEntries.sort((a, b) => {
+    const numA = parseInt(a.filename.match(/^(\d{1,3})/)?.[1] || '0', 10);
+    const numB = parseInt(b.filename.match(/^(\d{1,3})/)?.[1] || '0', 10);
+    return numA - numB;
+  });
 
   const episodes: EpisodeMetadata[] = [];
 
-  for (const filename of files) {
+  for (const { seasonSlug, filename, filepath } of fileEntries) {
     const numMatch = filename.match(/^(\d{1,3})/);
     const epNum = numMatch ? parseInt(numMatch[1], 10) : 0;
-    const seasonNum = Math.floor((epNum - 1) / 12) + 1;
-    const seasonSlug = `season-${String(seasonNum).padStart(2, '0')}`;
+    const seasonNum = parseInt(seasonSlug.replace('season-', ''), 10);
     const cfg = SEASONS_CONFIG[seasonSlug] || {
       title: `Season ${seasonNum}`,
       tagline: '',
@@ -220,7 +231,6 @@ export function getAllEpisodes(): EpisodeMetadata[] {
       icon: '📜',
     };
 
-    const filepath = path.join(baseDir, filename);
     const raw = fs.readFileSync(filepath, 'utf-8');
 
     // Title
