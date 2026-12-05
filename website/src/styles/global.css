@@ -1166,8 +1166,10 @@ tr:last-child td {
   .search-trigger-btn .search-label,
   .search-trigger-btn .search-kbd,
   .footer-kbd-hint,
-  .mobile-nav-toggle {
-    display: none;
+  .mobile-nav-toggle,
+  .mobile-nav-panel,
+  .mobile-nav-backdrop {
+    display: none !important;
   }
 
   body.site-index-open {
